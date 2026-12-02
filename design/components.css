@@ -733,6 +733,16 @@ legend {
   flex-direction: column;
   gap: var(--space-3);
 }
+/* Cards that form a list: ul.card-list or ol.card-list of li.card (or of items
+   that hold one card each). The gap is the one of .section. */
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
 /* A suggestion or question from the app: tinted, with its reason, never imposed. */
 .card-offer {
   border-color: var(--offer-border);
