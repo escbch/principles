@@ -943,6 +943,11 @@ button.row {
   background: var(--surface-raised);
   box-shadow: var(--shadow);
 }
+/* Directly in a card: the card's padding sets the side distance and its gap
+   the distance above and below. In a .list item it keeps the margin above. */
+.card > .menu {
+  margin: 0;
+}
 .menu > li > button,
 .menu > li > a {
   display: flex;
