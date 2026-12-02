@@ -1256,11 +1256,14 @@ button.chip:hover {
 /* The short "saved" line beside the control that caused it. */
 .status {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-1);
   font-size: var(--text-s);
   font-weight: 600;
   color: var(--positive-ink);
+  /* A name the person typed breaks inside a word that does not fit. */
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 /* The check mark is drawn here: no icon in the markup. */
 .status::before {
@@ -1272,6 +1275,17 @@ button.chip:hover {
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: translateY(-10%) rotate(45deg);
+  /* Centred on the first line, whatever the number of lines. */
+  margin-block-start: calc((1lh - 0.7rem) / 2);
+}
+/* Work that runs ("Wird gespeichert …"): quiet, no check mark. It is replaced
+   by the plain .status or by the error. */
+.status.status-quiet {
+  font-weight: 400;
+  color: var(--muted);
+}
+.status.status-quiet::before {
+  content: none;
 }
 
 /* ---------- Empty, loading, error ---------- */
