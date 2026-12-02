@@ -628,6 +628,9 @@ legend {
   .field-row:has(> .field > :nth-child(4)) > .field {
     grid-row: span 4;
   }
+  .field-row:has(> .field > :nth-child(4)) > .field > :nth-child(3):last-child {
+    grid-row: span 2;
+  }
 }
 @media (min-width: 22.5rem) {
   .field-row-3:has(> .field > :nth-child(3)) > .field {
@@ -642,6 +645,9 @@ legend {
   }
   .field-row-3:has(> .field > :nth-child(4)) > .field {
     grid-row: span 4;
+  }
+  .field-row-3:has(> .field > :nth-child(4)) > .field > :nth-child(3):last-child {
+    grid-row: span 2;
   }
 }
 /* Three short fields (day, month, year) on one line from 360 px. */
