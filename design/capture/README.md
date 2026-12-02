@@ -78,8 +78,9 @@ Compare apps: `python3 compare.py <out of app 1> <out of app 2> …`.
   see the screen as a phone shows it.
 - The headless browser shows native date and time fields in US format whatever
   the language. That is not a finding about the app.
-- The tab stop on the calendar button inside a native date field is reported
-  as "no focus indicator"; the browser draws its own ring there.
+- The tab stop on the calendar button inside a native date, month or time
+  field shows the field's 3 px ring (`components.css` v8); the browser draws its
+  own small ring on the button as well.
 - A very long run can lose its browser. Pass `only: [...]` and run the screens
   in batches of about 8; `measure.json` is merged across runs.
 - The focus check only tabs through the first 15 stops of the page at rest. It

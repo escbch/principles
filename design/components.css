@@ -1316,6 +1316,10 @@ button.chip:hover {
   /* Centred on the first line, whatever the number of lines. */
   margin-block-start: calc((1lh - 0.7rem) / 2);
 }
+/* A mark drawn as an icon in the markup is centred on the first line too. */
+.status > .icon-small {
+  margin-block-start: calc((1lh - 1.125rem) / 2);
+}
 /* Work that runs ("Wird gespeichert …"): quiet, no check mark. It is replaced
    by the plain .status or by the error. */
 .status.status-quiet {
