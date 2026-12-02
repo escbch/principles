@@ -1,4 +1,4 @@
-/* components v7 */
+/* components v8 */
 /*
  * The pieces every app and the landing page share: base rules, app frame and
  * navigation, page header, buttons, links, form fields, list rows, cards,
@@ -553,7 +553,8 @@ legend {
 }
 .btn:disabled,
 .btn[aria-disabled='true'],
-.btn-icon:disabled {
+.btn-icon:disabled,
+.btn-icon[aria-disabled='true'] {
   border-color: var(--border);
   background: var(--divider);
   color: var(--muted);
