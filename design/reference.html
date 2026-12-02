@@ -55,6 +55,15 @@
       margin-inline: calc(var(--gutter) * -1);
     }
   }
+  /* Another rule of lower specificity gives the element padding and a border. */
+  :where(.demo-padded-host) > span {
+    padding: 1rem;
+    border: 4px solid var(--ink);
+  }
+  .demo-box-360 {
+    width: 360px;
+    max-width: 100%;
+  }
   .demo-narrow {
     max-width: 25.75rem;
   }
@@ -275,6 +284,19 @@
             <a class="link" href="#header">Zu den Rezepten</a>
           </div>
           <h2 id="ref-focus-h" tabindex="-1">Rezepte der Woche</h2>
+          <span class="demo-label"><code>h4</code> to <code>h6</code> have no margin; one that only code focuses (<code>tabindex="-1"</code>) shows no ring</span>
+          <div class="btn-row">
+            <button class="btn" type="button" onclick="document.getElementById('ref-focus-h5').focus()">Focus the h5</button>
+          </div>
+          <div>
+            <h4>Überschrift 4</h4>
+            <h5 id="ref-focus-h5" tabindex="-1">Überschrift 5</h5>
+            <h6>Überschrift 6</h6>
+          </div>
+          <span class="demo-label"><code>.visually-hidden</code> measures 1 × 1 px also where another rule gives the element padding and a border (a frame is drawn here to find it)</span>
+          <div class="demo-padded-host">
+            <span class="visually-hidden" id="ref-hidden">Nur für Screenreader</span>
+          </div>
         </div>
       </section>
 
@@ -282,10 +304,10 @@
         <h2>Buttons and links</h2>
         <ul class="rules">
           <li>One height (44 px), one radius (10 px), weight 600. Width follows the text; the main button of a form is full width under 480 px.</li>
-          <li><strong>Main</strong> (filled): one per view or form. Never a selected state, never repeated per row.</li>
+          <li><strong>Main</strong> (filled): one per view or form. Never a selected state, never repeated per row: a "Speichern" on every row of a list is a plain button.</li>
           <li><strong>Secondary</strong> (outlined): everything else. <strong>Quiet</strong> (text only): the least important action of a row.</li>
           <li><strong>Destructive</strong> (red outline): only for what loses data, and it always opens a confirmation. The confirming button is filled red.</li>
-          <li>Order: main action first, "Abbrechen" after it. A disabled button looks disabled, and the reason stands beside it.</li>
+          <li>Order: main action first, "Abbrechen" after it. A button that cannot act now stays usable (<code>aria-disabled</code>, never <code>disabled</code>) and answers the press with the reason; one without such a sentence looks disabled, and the reason stands beside it.</li>
           <li>A link that stands alone is 44 px high. Small links exist only inside a sentence.</li>
           <li>Up to four options that must stay on one line: <code>.segmented.segmented-equal</code>, equal columns, no wrap. A label breaks at a space; a single word breaks only at a soft hyphen (<code>&amp;shy;</code>) the app writes into it, and the pill's radius is half the one-line height. Five or more use the plain <code>.segmented</code>.</li>
         </ul>
@@ -302,6 +324,11 @@
             <button class="btn" type="button" disabled>Reise starten</button>
             <button class="btn-icon btn-outline" type="button" aria-label="Weitere Aktionen"><svg class="icon"><use href="#i-more" /></svg></button>
             <button class="btn-icon" type="button" aria-label="Schließen"><svg class="icon"><use href="#i-close" /></svg></button>
+          </div>
+          <span class="demo-label">An icon button with <code>aria-disabled="true"</code> (a request runs) looks inactive, hover changes nothing, Tab still reaches it and shows the ring</span>
+          <div class="btn-row">
+            <button class="btn-icon btn-outline" type="button" aria-label="Weitere Aktionen für Haferflocken"><svg class="icon"><use href="#i-more" /></svg></button>
+            <button class="btn-icon btn-outline" type="button" aria-label="Weitere Aktionen für Reis" aria-disabled="true"><svg class="icon"><use href="#i-more" /></svg></button>
           </div>
           <div class="btn-row">
             <a class="link" href="#buttons">Alle Berichte<svg class="icon icon-small"><use href="#i-next" /></svg></a>
@@ -357,6 +384,14 @@
             <button type="button" aria-pressed="false" aria-disabled="true">Fokussierbar</button>
             <button type="button" aria-pressed="true" aria-disabled="true">Fokussierbar, gewählt</button>
           </div>
+          <span class="demo-label">A busy group: five radio pills whose labels carry <code>aria-disabled="true"</code> while a request runs. Every pill looks inactive, the chosen one keeps its 2 px mark, the inputs stay enabled and Tab shows the ring</span>
+          <div class="segmented" role="radiogroup" aria-label="Einheit während des Speicherns">
+            <label aria-disabled="true"><input type="radio" name="ref-busy" />g</label>
+            <label aria-disabled="true"><input type="radio" name="ref-busy" />ml</label>
+            <label aria-disabled="true"><input type="radio" name="ref-busy" checked />Stück</label>
+            <label aria-disabled="true"><input type="radio" name="ref-busy" />EL</label>
+            <label aria-disabled="true"><input type="radio" name="ref-busy" />TL</label>
+          </div>
         </div>
       </section>
 
@@ -366,7 +401,7 @@
           <li>Label above the field, hint below it. Field text is 16 px, never smaller (smaller text makes iPhones zoom).</li>
           <li>Optional fields say "(optional)". Everything else is required; there is no star.</li>
           <li>Validation: the button stays enabled. On submit the message appears under its field in the person's words, the field gets a red border, and focus moves to the first wrong field. No browser bubbles, no raw server sentences.</li>
-          <li>Short related fields share one line where the row has room for two fields (two times 9rem and the gap, about 300 px); below that they stack (amount and unit).</li>
+          <li>Short related fields share one line where the row has room for two fields (two times 9rem and the gap, about 300 px); below that they stack (amount and unit). Their inputs stay on one line also when one field has a hint or an error and its neighbour has none.</li>
           <li>A form that opens in place replaces the button that opened it, scrolls into view and takes focus; closing returns focus to that button.</li>
           <li>Fields that answer one question together: <code>fieldset.field-group</code> with a <code>legend</code>; "(optional)" stands once, on the legend.</li>
         </ul>
@@ -414,6 +449,34 @@
                 <label class="label" for="f-unit">Einheit</label>
                 <select class="select" id="f-unit"><option>g</option><option>ml</option><option>Stück</option></select>
               </div>
+            </div>
+            <span class="demo-label">Native date, month and time fields show the 3 px ring at every stop inside them, also on the picker's button</span>
+            <div class="field-row field-row-3">
+              <div class="field"><label class="label" for="n-date">Datum</label><input class="input" type="date" id="n-date" /></div>
+              <div class="field"><label class="label" for="n-month">Monat</label><input class="input" type="month" id="n-month" /></div>
+              <div class="field"><label class="label" for="n-time">Uhrzeit</label><input class="input" type="time" id="n-time" /></div>
+            </div>
+            <span class="demo-label">Inputs of one row stay on one line when the hints differ: a hint of one line, a hint of two lines, an error, nothing, and a label that wraps</span>
+            <div class="field-row">
+              <div class="field"><label class="label" for="r1-a">Von</label><input class="input" id="r1-a" /><span class="hint">Ein Hinweis.</span></div>
+              <div class="field"><label class="label" for="r1-b">Bis</label><input class="input" id="r1-b" /></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label class="label" for="r2-a">Von</label><input class="input" id="r2-a" /><span class="hint">Ein Hinweis, der lang genug ist, um in zwei Zeilen umzubrechen.</span></div>
+              <div class="field"><label class="label" for="r2-b">Bis</label><input class="input" id="r2-b" /></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label class="label" for="r3-a">Von</label><input class="input" id="r3-a" aria-invalid="true" aria-describedby="r3-a-error" /><span class="field-error" id="r3-a-error"><svg class="icon icon-small"><use href="#i-alert" /></svg>Gib ein Datum ein.</span></div>
+              <div class="field"><label class="label" for="r3-b">Bis</label><input class="input" id="r3-b" /></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label class="label" for="r4-a">Ein langes Etikett, das in zwei Zeilen umbricht</label><input class="input" id="r4-a" /></div>
+              <div class="field"><label class="label" for="r4-b">Bis</label><input class="input" id="r4-b" /><span class="hint">Ein Hinweis.</span></div>
+            </div>
+            <div class="field-row field-row-3">
+              <div class="field"><label class="label" for="r5-a">Tag</label><input class="input" id="r5-a" inputmode="numeric" /><span class="hint">Ein Hinweis.</span></div>
+              <div class="field"><label class="label" for="r5-b">Monat</label><input class="input" id="r5-b" inputmode="numeric" /></div>
+              <div class="field"><label class="label" for="r5-c">Jahr</label><input class="input" id="r5-c" inputmode="numeric" /></div>
             </div>
             <div class="field">
               <label class="label" for="f-note">Notiz <span class="optional">(optional)</span></label>
@@ -578,9 +641,24 @@
             <p class="muted">Noch ≈ 690 kcal · Wiegen offen</p>
           </a>
         </div>
+        <span class="demo-label">A row menu directly in a card has no outer margin: its left edge is the heading's left edge</span>
+        <div class="card measure" id="ref-card-menu">
+          <div class="page-header">
+            <h3>Haferflocken</h3>
+            <button class="btn-icon" type="button" aria-label="Weitere Aktionen für Haferflocken" aria-expanded="true" aria-controls="m-card"><svg class="icon"><use href="#i-more" /></svg></button>
+          </div>
+          <ul class="menu" id="m-card"><li><button type="button">Bearbeiten</button></li><li><button type="button" class="menu-danger">Löschen</button></li></ul>
+        </div>
+        <span class="demo-label">Cards that form a list: <code>ul.card-list</code> of <code>li.card</code>, no markers, 12 px apart</span>
+        <ul class="card-list measure" id="ref-card-list">
+          <li class="card"><h3>Montag</h3><p class="muted">Haferflocken · 209 kcal</p></li>
+          <li class="card"><h3>Dienstag</h3><p class="muted">Vollkornbrot · 247 kcal</p></li>
+          <li class="card"><h3>Mittwoch</h3><p class="muted">Naturjoghurt · 96 kcal</p></li>
+        </ul>
         <ul class="rules">
           <li>A part that opens in place always shows that it opens: a 44 px row with a chevron at its end. One look for every such part.</li>
         </ul>
+        <span class="demo-label">Both rows are 44 px or more at 412 and 1280 px: the class <code>disclosure</code> on the <code>details</code> and the <code>summary</code> as its direct child are all an app's markup needs</span>
         <div class="card measure">
           <details class="disclosure"><summary>Methode wechseln</summary><p class="muted">Du kannst jederzeit zum begleiteten Essen zurück.</p></details>
           <details class="disclosure" open><summary>Weitere Nährwerte</summary><p class="muted">Ballaststoffe 6,1 g · Zucker 1,2 g · Salz 0,02 g</p></details>
@@ -643,6 +721,12 @@
           <div class="msg msg-positive"><svg class="icon"><use href="#i-check" /></svg><div><p>Der Monat Oktober 2026 ist abgeschlossen.</p></div></div>
           <div class="msg"><svg class="icon"><use href="#i-info" /></svg><div><p>Du kannst nur ansehen: Nur Mitglieder dieser Gruppe ändern etwas.</p></div></div>
           <span class="status" role="status">Gespeichert</span>
+          <span class="demo-label">Work that runs: <code>.status.status-quiet</code>, muted, no check mark. The plain status or the error replaces it</span>
+          <span class="status status-quiet" role="status">Wird gespeichert …</span>
+          <span class="demo-label">A name of 80 letters without a space breaks inside the word in a window 360 px wide; the check mark stays at the start of the first line</span>
+          <div class="demo-box-360">
+            <span class="status" role="status">Gespeichert: Hähnchenreispfannemitgemüseundkokosmilchundfrischemkoriandersonntagsabend</span>
+          </div>
         </div>
       </section>
 
