@@ -36,6 +36,8 @@ shared pieces.
 - The drawer closes on Escape, on its backdrop and after a choice. Focus
   returns to the menu button. Nothing behind the open drawer can be reached
   (`inert`).
+- A drawer that closes because the window grew past 900 px sends focus to the
+  current entry of the side list.
 
 ## Page
 
@@ -45,13 +47,16 @@ shared pieces.
   button beside it: the page's add action.
 - The browser title is "Seite · App". `<html lang>` follows the chosen
   language. After a route change, focus moves to the `h1`.
+- The space between a page's blocks comes only from the gaps of the shared
+  containers. An app writes no margin to restore a distance.
 
 ## Buttons and links
 
 - One size: at least 44 px high, radius 10 px, weight 600. Width follows the
   text; the main button of a form is full width under 480 px.
 - **Main** (filled): exactly one per view or form. Never a selected state,
-  never repeated per row.
+  never repeated per row. A "Speichern" that stands on every row of a list is
+  a plain button.
 - **Secondary** (outlined, text in the accent): every other action.
   **Quiet** (text only): the least important action of a row.
 - **Destructive** (red outline): only for an action that loses data.
@@ -79,8 +84,13 @@ shared pieces.
   at its end. Its name is its visible text plus the action ("{label} entfernen").
   Its touch target is 44 px; the chip keeps its size. A row of such chips has
   a row gap, so that no two targets overlap.
-- A disabled button looks disabled, and the reason stands beside it. Prefer an
-  enabled button that answers the tap with the reason.
+- A button that cannot act now stays usable (`aria-disabled`, never
+  `disabled`) and answers the press with the reason, in the sentence the app
+  has for the case. A button without such a sentence looks disabled, and the
+  reason stands beside it.
+- A row of pills and what it switches stand in one shared container
+  (`.section`, `.card`, `.form`); the container's gap is the space between
+  them.
 - A link that stands alone is 44 px high (`.link`, `.back-link`). Small links
   exist only inside a sentence. An add action is a button, not a link.
 
@@ -109,8 +119,18 @@ shared pieces.
   both languages. A server library's own sentence never reaches the screen.
   Example: the code `name_too_long` shows its sentence under the field
   "Name", because the form that has that field says so.
-- A failed save shows under the form's buttons, in the error colours, with
-  "Erneut versuchen". What was typed stays.
+- A save that failed because the server failed (5xx) or was not reached shows
+  under the form's buttons, in the error colours, with "Erneut versuchen".
+  What was typed stays. A refusal that says why (the API's or the screen's own
+  sentence) shows that sentence in the same place, without "Erneut
+  versuchen": a retry cannot change it. An answer 502, 503 or 504 counts as
+  "not reached"; no status number shows.
+- Saving a value that did not change sends nothing, says nothing and closes
+  the form it stood in.
+- After a retry of a failed save that works, focus is on the button that
+  saves.
+- Inputs of one row stay on one line also when one field has a hint or an
+  error and its neighbour has none (`.field-row`).
 - A form that opens in place replaces the button that opened it, scrolls into
   view and takes focus in its first field. Closing returns focus to that
   button. Escape cancels. The code sets that focus itself: Safari does not
@@ -122,6 +142,7 @@ shared pieces.
 
 ## Lists
 
+- Cards that form a list are a `ul.card-list` of `li.card`.
 - A list is one box with divider lines. A row: title, at most one muted line,
   the figure or date at the end. A figure is never cut; a preview of longer
   text may end after two lines.
@@ -174,6 +195,10 @@ shared pieces.
   red one) named after the action ("Wechseln", "Ja, verlängern"), then
   "Abbrechen", which has focus when it opens. Escape and "Abbrechen" close it
   and return focus to the button that opened it.
+- A deletion that failed keeps its question open, with the message under its
+  buttons.
+- The sentence that says a deletion cannot be undone stands only where that
+  is true.
 - What can come back (archive, trash, untick) happens at once.
 - An overlay (native `dialog`) only where the person must answer before
   anything else: leaving unsaved changes, a save conflict.
@@ -187,12 +212,18 @@ shared pieces.
   versuchen"; the technical detail small. Never the empty text.
 - **Empty:** what is empty, one sentence on what to do, the add button. If
   the add button stands on the heading line directly above the block, it is
-  not repeated inside.
+  not repeated inside. This holds for every list.
 - **Unknown address, not allowed:** the same block with a link to the app's
   start. No dead ends.
 - A message appears where its cause is. No toasts, no bar stuck to the window.
   "Gespeichert" is a quiet line beside the control (`.status`); it draws its
   own check mark, the markup holds the text only.
+- While a save runs, the line beside its control may say so ("Wird
+  gespeichert …"): `.status.status-quiet`, muted, without the check mark.
+- After a retry of a failed load that works, focus is on what was loaded: the
+  part's heading, else the page's `h1`.
+- After an action that ends the page or the box it stood in, focus is on the
+  `h1` of the page that shows then.
 - When an action removes its row from the list (archive, restore, delete), a
   list item with the message stands where the row was. The fifth of nine notes
   is moved to the trash; the fifth item now reads
@@ -252,7 +283,9 @@ per kind. No screen formats on its own, and no raw API string reaches it.
 - A comparison is said in words ("171 € weniger als im Schnitt"), not with a
   sign.
 - A number field shows a value the way the screen shows it ("68,50") and
-  accepts comma and point.
+  accepts comma and point, with one exception: a field has no thousands
+  separator ("1229,07", shown elsewhere as "1.229,07 €"). The API reads none,
+  and "1.229" typed in German has two readings.
 
 ## Wording
 
@@ -286,7 +319,7 @@ what to do, without codes and without "leider".
   built file.
 - Focus ring: 3 px solid `--focus`, offset 2 px. No outline on a heading that
   only receives focus for screen readers
-  (`:is(h1, h2, h3)[tabindex='-1']:focus`).
+  (`:is(h1, h2, h3, h4, h5, h6)[tabindex='-1']:focus`).
 - Icons: the inline SVG set in [`icons.svg`](icons.svg) (24 px, stroke 2,
   current colour). No emoji and no Unicode marks as controls.
 - No web fonts, no assets from another origin.

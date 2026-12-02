@@ -1,4 +1,4 @@
-/* components v7 */
+/* components v8 */
 /*
  * The pieces every app and the landing page share: base rules, app frame and
  * navigation, page header, buttons, links, form fields, list rows, cards,
@@ -68,6 +68,11 @@ h2 {
 h3 {
   font-size: 1rem;
 }
+h4,
+h5,
+h6 {
+  margin: 0;
+}
 p {
   margin: 0;
 }
@@ -89,7 +94,7 @@ a:hover {
 }
 
 /* A heading only code can focus (after a route change) shows no ring. */
-:is(h1, h2, h3)[tabindex='-1']:focus {
+:is(h1, h2, h3, h4, h5, h6)[tabindex='-1']:focus {
   outline: none;
 }
 :focus-visible {
@@ -128,6 +133,8 @@ legend {
   position: absolute;
   width: 1px;
   height: 1px;
+  padding: 0;
+  border: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -553,7 +560,8 @@ legend {
 }
 .btn:disabled,
 .btn[aria-disabled='true'],
-.btn-icon:disabled {
+.btn-icon:disabled,
+.btn-icon[aria-disabled='true'] {
   border-color: var(--border);
   background: var(--divider);
   color: var(--muted);
@@ -594,6 +602,53 @@ legend {
   gap: var(--space-3);
   /* Level inputs when one label wraps. */
   align-items: end;
+  /* So the fields can ask whether the row has room for two of them. The row
+     must stand in a block or column container (not in a flex row or an
+     inline-block, where it would shrink to nothing). */
+  container-type: inline-size;
+}
+/* A field with something under its input (a hint, an error) in a row that has
+   room for its fields side by side (two times 9rem and the gap): the fields
+   share the row's tracks for label, input and what stands under the input, so
+   the inputs' top edges are level whatever stands above or below them. A row
+   where no field has anything under its input, and a row that has stacked,
+   keep the layout above. */
+@container (min-width: 18.75rem) {
+  .field-row:has(> .field > :nth-child(3)) > .field {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    align-self: stretch;
+    row-gap: var(--space-1);
+  }
+  .field-row:has(> .field > :nth-child(3)) > .field > .label {
+    align-self: end;
+  }
+  /* A hint and an error under one input: one more track, so they stack. */
+  .field-row:has(> .field > :nth-child(4)) > .field {
+    grid-row: span 4;
+  }
+  .field-row:has(> .field > :nth-child(4)) > .field > :nth-child(3):last-child {
+    grid-row: span 2;
+  }
+}
+@media (min-width: 22.5rem) {
+  .field-row-3:has(> .field > :nth-child(3)) > .field {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    align-self: stretch;
+    row-gap: var(--space-1);
+  }
+  .field-row-3:has(> .field > :nth-child(3)) > .field > .label {
+    align-self: end;
+  }
+  .field-row-3:has(> .field > :nth-child(4)) > .field {
+    grid-row: span 4;
+  }
+  .field-row-3:has(> .field > :nth-child(4)) > .field > :nth-child(3):last-child {
+    grid-row: span 2;
+  }
 }
 /* Three short fields (day, month, year) on one line from 360 px. */
 @media (min-width: 22.5rem) {
@@ -655,6 +710,10 @@ legend {
 .textarea {
   min-height: 7rem;
   resize: vertical;
+}
+.input:is([type='date'], [type='month'], [type='time']):focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 .input::placeholder,
 .textarea::placeholder {
@@ -721,6 +780,16 @@ legend {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+/* Cards that form a list: ul.card-list or ol.card-list of li.card (or of items
+   that hold one card each). The gap is the one of .section. */
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -934,6 +1003,11 @@ button.row {
   border-radius: var(--radius-small);
   background: var(--surface-raised);
   box-shadow: var(--shadow);
+}
+/* Directly in a card: the card's padding sets the side distance and its gap
+   the distance above and below. In a .list item it keeps the margin above. */
+.card > .menu {
+  margin: 0;
 }
 .menu > li > button,
 .menu > li > a {
@@ -1152,7 +1226,8 @@ button.chip:hover {
    one keeps a mark: a 2 px border instead of 1 px. An aria-disabled pill stays
    focusable and keeps its focus ring. */
 .segmented > :is(:disabled, [aria-disabled='true']),
-.segmented > label:has(input:disabled) {
+.segmented > label:has(input:disabled),
+.segmented > label[aria-disabled='true']:has(input:checked) {
   border-color: var(--border);
   background: var(--divider);
   color: var(--muted);
@@ -1160,7 +1235,8 @@ button.chip:hover {
   filter: none;
 }
 .segmented > :is(:disabled, [aria-disabled='true']):is([aria-pressed='true'], [aria-selected='true'], [aria-current]),
-.segmented > label:has(input:disabled:checked) {
+.segmented > label:has(input:disabled:checked),
+.segmented > label[aria-disabled='true']:has(input:checked) {
   border-color: var(--muted);
   box-shadow: inset 0 0 0 1px var(--muted);
 }
@@ -1233,11 +1309,14 @@ button.chip:hover {
 /* The short "saved" line beside the control that caused it. */
 .status {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-1);
   font-size: var(--text-s);
   font-weight: 600;
   color: var(--positive-ink);
+  /* A name the person typed breaks inside a word that does not fit. */
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 /* The check mark is drawn here: no icon in the markup. */
 .status::before {
@@ -1249,6 +1328,21 @@ button.chip:hover {
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: translateY(-10%) rotate(45deg);
+  /* Centred on the first line, whatever the number of lines. */
+  margin-block-start: calc((1lh - 0.7rem) / 2);
+}
+/* A mark drawn as an icon in the markup is centred on the first line too. */
+.status > .icon-small {
+  margin-block-start: calc((1lh - 1.125rem) / 2);
+}
+/* Work that runs ("Wird gespeichert …"): quiet, no check mark. It is replaced
+   by the plain .status or by the error. */
+.status.status-quiet {
+  font-weight: 400;
+  color: var(--muted);
+}
+.status.status-quiet::before {
+  content: none;
 }
 
 /* ---------- Empty, loading, error ---------- */
