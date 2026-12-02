@@ -602,6 +602,38 @@ legend {
   gap: var(--space-3);
   /* Level inputs when one label wraps. */
   align-items: end;
+  /* So the fields can ask whether the row has room for two of them. */
+  container-type: inline-size;
+}
+/* A field with something under its input (a hint, an error) in a row that has
+   room for its fields side by side (two times 9rem and the gap): the fields
+   share the row's tracks for label, input and what stands under the input, so
+   the inputs' top edges are level whatever stands above or below them. A row
+   where no field has anything under its input, and a row that has stacked,
+   keep the layout above. */
+@container (min-width: 18.75rem) {
+  .field-row:has(> .field > :nth-child(3)) > .field {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    align-self: stretch;
+    row-gap: var(--space-1);
+  }
+  .field-row:has(> .field > :nth-child(3)) > .field > .label {
+    align-self: end;
+  }
+}
+@media (min-width: 22.5rem) {
+  .field-row-3:has(> .field > :nth-child(3)) > .field {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    align-self: stretch;
+    row-gap: var(--space-1);
+  }
+  .field-row-3:has(> .field > :nth-child(3)) > .field > .label {
+    align-self: end;
+  }
 }
 /* Three short fields (day, month, year) on one line from 360 px. */
 @media (min-width: 22.5rem) {
