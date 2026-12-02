@@ -602,7 +602,9 @@ legend {
   gap: var(--space-3);
   /* Level inputs when one label wraps. */
   align-items: end;
-  /* So the fields can ask whether the row has room for two of them. */
+  /* So the fields can ask whether the row has room for two of them. The row
+     must stand in a block or column container (not in a flex row or an
+     inline-block, where it would shrink to nothing). */
   container-type: inline-size;
 }
 /* A field with something under its input (a hint, an error) in a row that has
@@ -622,6 +624,10 @@ legend {
   .field-row:has(> .field > :nth-child(3)) > .field > .label {
     align-self: end;
   }
+  /* A hint and an error under one input: one more track, so they stack. */
+  .field-row:has(> .field > :nth-child(4)) > .field {
+    grid-row: span 4;
+  }
 }
 @media (min-width: 22.5rem) {
   .field-row-3:has(> .field > :nth-child(3)) > .field {
@@ -633,6 +639,9 @@ legend {
   }
   .field-row-3:has(> .field > :nth-child(3)) > .field > .label {
     align-self: end;
+  }
+  .field-row-3:has(> .field > :nth-child(4)) > .field {
+    grid-row: span 4;
   }
 }
 /* Three short fields (day, month, year) on one line from 360 px. */
