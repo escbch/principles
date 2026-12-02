@@ -664,6 +664,10 @@ legend {
   min-height: 7rem;
   resize: vertical;
 }
+.input:is([type='date'], [type='month'], [type='time']):focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
 .input::placeholder,
 .textarea::placeholder {
   color: var(--muted);
