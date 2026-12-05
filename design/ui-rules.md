@@ -231,7 +231,7 @@ shared pieces.
   gespeichert …"): `.status.status-quiet`, muted, without the check mark.
 - After a retry of a failed load that works, focus is on what was loaded: the
   part's heading, else the page's `h1`. Where a retry makes a row leave its
-  list, the rule for a row that left its list, below, holds.
+  list, the rule for a row that left its list holds.
 - When the box that had focus leaves (a question card that was answered, a
   form that was sent, a result that was dismissed), focus moves by the first
   of these that applies:
