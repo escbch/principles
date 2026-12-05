@@ -28,7 +28,7 @@ shared pieces.
   button at the bar's start.
 - One breakpoint: 900 px. Rules for the phone layout sit inside
   `@media (max-width: 56.24rem)`, never outside a media query.
-- The bottom bar hides while a text field has focus (phone layout only).
+- The bottom bar hides while a text field has focus (phone layout only). When it comes back, it does not take a press that began on something else: a press on a button that stands where the bar returns runs that button.
 - Bar and page share one width (1080 px) and one left edge. Forms and running
   text stay 720 px wide (`.measure`). A workspace app (a list beside an
   editor) may use up to 1600 px (`.app-full`). Gutter: 16 px under 900 px,
@@ -79,6 +79,9 @@ shared pieces.
   a hyphen. A word without one never breaks. A pill may take two lines and
   its neighbours are as tall. Its corner radius is half the one-line height
   (22 px), so a two-line pill is a rounded rectangle, not an oval.
+- A pill may hold a mark before its text (a coloured dot, an icon); the
+  pill's gap is the distance between them. An app writes no margin on the
+  mark.
 - Order: the main action first, "Abbrechen" after it.
 - A chip that removes something is a `button.chip` with the shared `i-close`
   at its end. Its name is its visible text plus the action ("{label} entfernen").
@@ -129,6 +132,10 @@ shared pieces.
   the form it stood in.
 - After a retry of a failed save that works, focus is on the button that
   saves.
+- A file is chosen with a button; the chosen file's name stands beside it
+  (`.file-name`) and breaks inside its line, so the button keeps its size.
+- A `.field-row` stands in a block, grid or column container, or as the only
+  item of a flex row. It never stands in an inline-block.
 - Inputs of one row stay on one line also when one field has a hint or an
   error and its neighbour has none (`.field-row`).
 - A form that opens in place replaces the button that opened it, scrolls into
@@ -176,7 +183,9 @@ shared pieces.
   its name is its visible text, with no `aria-label`. The line with
   "Auswählen: Banane" stays for a row that has a second action.
 - Facts that are not things with actions (reasons, lines of a report,
-  sources) are a `.facts` list, never `.list`.
+  sources, notices, links to another place) are a `.facts` list, never `.list`
+  and never a list with markers. A line that is a link as a whole is
+  `a.link`.
 - A list of label and value is a `dl.def-list`: the label in small muted
   text, the value in body text; one under the other below 900 px, side by
   side from 900 px.
@@ -221,9 +230,23 @@ shared pieces.
 - While a save runs, the line beside its control may say so ("Wird
   gespeichert …"): `.status.status-quiet`, muted, without the check mark.
 - After a retry of a failed load that works, focus is on what was loaded: the
-  part's heading, else the page's `h1`.
-- After an action that ends the page or the box it stood in, focus is on the
-  `h1` of the page that shows then.
+  part's heading, else the page's `h1`. Where a retry makes a row leave its
+  list, the rule for a row that left its list holds.
+- When the box that had focus leaves (a question card that was answered, a
+  form that was sent, a result that was dismissed), focus moves by the first
+  of these that applies:
+  1. a line or row left its list: the rule for a row that left its list,
+     below;
+  2. another box (a card, a form, a result) stands in its place: that box's
+     heading (`tabindex="-1"`);
+  3. nothing or only a message stands in its place: the button that opened
+     the box, if it is on the page again; else the heading of the section the
+     box stood in;
+  4. the whole page changed: the page's `h1`.
+
+  Focus never falls back to the top of the page after an answer. Example: the
+  person answers "Ja" on a question card; the card is replaced by its result,
+  and focus is on the result's heading.
 - When an action removes its row from the list (archive, restore, delete), a
   list item with the message stands where the row was. The fifth of nine notes
   is moved to the trash; the fifth item now reads

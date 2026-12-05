@@ -4,11 +4,12 @@
  * Decided in the UI review on 2026-11-17. This file is a source, not a
  * stylesheet to load: an app copies its block into its app-tokens.css
  * (selectors as in app-tokens.example.css; keep the two dark blocks alike).
+ * Which block is an app's is written in that app's `app-tokens.css`.
  * The focus ring is the same in every app. How the set was measured:
  * README.md, section Accents.
  */
 
-/* ---------- Landing page: Green ---------- */
+/* ---------- Green ---------- */
 :root {
   --accent: #17624e;
   --accent-hover: #0f4b3b;
@@ -36,7 +37,7 @@
   --focus: #ffb95c;
 }
 
-/* ---------- Financial Helper: Blue ---------- */
+/* ---------- Blue ---------- */
 :root {
   --accent: #1f4fb8;
   --accent-hover: #163a87;
@@ -64,7 +65,7 @@
   --focus: #ffb95c;
 }
 
-/* ---------- Vacation Planner: Petrol ---------- */
+/* ---------- Petrol ---------- */
 :root {
   --accent: #0975a2;
   --accent-hover: #045d82;
@@ -92,7 +93,7 @@
   --focus: #ffb95c;
 }
 
-/* ---------- Personal Coach: Violet ---------- */
+/* ---------- Violet ---------- */
 :root {
   --accent: #3f13a2;
   --accent-hover: #2c0179;
@@ -120,7 +121,7 @@
   --focus: #ffb95c;
 }
 
-/* ---------- Nutrition: Plum ---------- */
+/* ---------- Plum ---------- */
 :root {
   --accent: #7a1676;
   --accent-hover: #5d015a;
@@ -148,7 +149,7 @@
   --focus: #ffb95c;
 }
 
-/* ---------- Notes: Slate ---------- */
+/* ---------- Slate ---------- */
 :root {
   --accent: #3a3c48;
   --accent-hover: #262833;

@@ -5,7 +5,7 @@
  *
  *   const { run } = require('<path>/shoot.cjs')
  *   run({
- *     app: 'nutrition',
+ *     app: 'example',
  *     base: 'http://127.0.0.1:5172',
  *     out: '<a folder outside the repository>',
  *     headers: { 'Remote-User': 'demo' },       // optional, sent with every request
@@ -25,7 +25,10 @@
  * requests), `prepare` after the page has settled (open forms, panels, lists).
  * Measurements are taken in light at both widths, axe in light and dark at 412.
  * Output: <out>/shots/<name>--<width>--<scheme>.png and <out>/measure.json.
- * Per screen also: `locale`, `waitFor` (a selector), `skipFocus`, `note`.
+ * Per screen also: `locale`, `waitFor` (a selector), `skipFocus`, `note`, and
+ * `focusSteps` (a number): how many times the focus check presses Tab on that
+ * screen (default 15). Set it above the page's last tab stop to check a screen
+ * in full; the screen's `focus.stops` then lists the id or text of each stop.
  */
 const { chromium } = require('playwright')
 const fs = require('node:fs')
@@ -147,8 +150,9 @@ function measureInPage() {
 }
 
 /* Tab through the page and report focused elements without a visible indicator. */
-async function focusCheck(page, steps = 15) {
+async function focusCheck(page, steps = 15, listStops = false) {
   const missing = []
+  const stops = []
   let reached = 0
   for (let i = 0; i < steps; i += 1) {
     await page.keyboard.press('Tab')
@@ -158,11 +162,12 @@ async function focusCheck(page, steps = 15) {
       const s = getComputedStyle(el)
       const outline = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0
       const ring = s.boxShadow && s.boxShadow !== 'none'
-      return { tag: el.tagName.toLowerCase(), text: (el.getAttribute('aria-label') || el.innerText || el.getAttribute('name') || '').trim().slice(0, 40), outline: outline ? `${s.outlineWidth} ${s.outlineStyle} ${s.outlineColor} offset ${s.outlineOffset}` : null, ring: ring ? s.boxShadow.slice(0, 60) : null }
+      return { id: el.id || null, tag: el.tagName.toLowerCase(), text: (el.getAttribute('aria-label') || el.innerText || el.getAttribute('name') || '').trim().slice(0, 40), outline: outline ? `${s.outlineWidth} ${s.outlineStyle} ${s.outlineColor} offset ${s.outlineOffset}` : null, ring: ring ? s.boxShadow.slice(0, 60) : null }
     })
     if (!r) continue
     reached += 1
-    if (!r.outline && !r.ring) missing.push(r)
+    if (listStops) stops.push(r.id ? `#${r.id}` : `${r.tag} ${r.text}`.trim())
+    if (!r.outline && !r.ring) { const { id, ...rest } = r; missing.push(rest) }
   }
   const sample = await page.evaluate(() => {
     const el = document.activeElement
@@ -170,7 +175,7 @@ async function focusCheck(page, steps = 15) {
     const s = getComputedStyle(el)
     return `${s.outlineWidth} ${s.outlineStyle} ${s.outlineColor} offset ${s.outlineOffset}`
   })
-  return { reached, missing, sampleOutline: sample }
+  return listStops ? { reached, missing, sampleOutline: sample, stops } : { reached, missing, sampleOutline: sample }
 }
 
 async function axe(page) {
@@ -217,7 +222,7 @@ async function run({ app, base, out, headers, locale = 'de-DE', beforeEach, scre
           await page.screenshot({ path: file, fullPage: true })
           if (scheme === 'light') entry.measure[viewport.width] = await page.evaluate(measureInPage)
           if (viewport.width === 412) entry.axe[scheme] = await axe(page)
-          if (first && !screen.skipFocus) entry.focus = await focusCheck(page)
+          if (first && !screen.skipFocus) entry.focus = await focusCheck(page, screen.focusSteps || 15, !!screen.focusSteps)
         } catch (error) {
           entry.error = `${viewport.width}/${scheme}: ${String(error).slice(0, 300)}`
           console.error(`[${app}] ${screen.name} ${viewport.width} ${scheme}: ${String(error).split('\n')[0]}`)

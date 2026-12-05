@@ -18,7 +18,7 @@ screens, all measured alike.
 - interactive targets under 44 px, with their text and size;
 - the different button and field styles (height, radius, font, colours), headings, navigation, page width, tables, lists, dialogs, status and alert texts;
 - axe rules in light and dark (needs `axe-core`);
-- focus: the first 15 tab stops, and which of them show no indicator;
+- focus: the first 15 tab stops (a screen's `focusSteps` sets another number), and which of them show no indicator;
 - console errors, failed requests, and every request to another origin.
 
 Output: `<out>/shots/<name>--<width>--<scheme>.png` and `<out>/measure.json`.
@@ -40,9 +40,9 @@ header of `shoot.cjs` lists every option:
 ```js
 const { run } = require('<path to principles>/design/capture/shoot.cjs')
 run({
-  app: 'notes',
+  app: 'example',
   base: 'http://127.0.0.1:5173',
-  out: '/tmp/notes-shots',
+  out: '/tmp/example-shots',
   locale: 'de-DE',
   screens: [
     { name: 'inbox', path: '/' },
@@ -83,6 +83,6 @@ Compare apps: `python3 compare.py <out of app 1> <out of app 2> …`.
   own small ring on the button as well.
 - A very long run can lose its browser. Pass `only: [...]` and run the screens
   in batches of about 8; `measure.json` is merged across runs.
-- The focus check only tabs through the first 15 stops of the page at rest. It
+- The focus check only tabs through the first 15 stops of the page at rest, unless the screen sets `focusSteps`: a number past the page's last tab stop checks it in full (the reference screens set 180; a native date, month or time field has a stop for each of its parts and one for its picker button, so a long page needs many). It
   does not test where focus goes when a form opens or closes; check that by
   hand or in a test.
