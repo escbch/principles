@@ -73,7 +73,7 @@ the inline script that applies the theme and language before the first paint.
 Do not weaken the policy. Put the script in a same-origin file and load it with
 a plain render-blocking `<script src>` in `<head>` (no `async`, `defer` or
 `type="module"`), before the stylesheets. The landing page (`prefs-head.js`)
-and Vacation Planner (`public/theme-init.js`) do this.
+and one app (`public/theme-init.js`) do this.
 
 ## Adopting the shared pieces in an app
 

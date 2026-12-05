@@ -230,9 +230,23 @@ shared pieces.
 - While a save runs, the line beside its control may say so ("Wird
   gespeichert …"): `.status.status-quiet`, muted, without the check mark.
 - After a retry of a failed load that works, focus is on what was loaded: the
-  part's heading, else the page's `h1`.
-- After an action that ends the page or the box it stood in, focus is on the
-  `h1` of the page that shows then.
+  part's heading, else the page's `h1`. Where a retry makes a row leave its
+  list, the rule for a row that left its list, below, holds.
+- When the box that had focus leaves (a question card that was answered, a
+  form that was sent, a result that was dismissed), focus moves by the first
+  of these that applies:
+  1. a line or row left its list: the rule for a row that left its list,
+     below;
+  2. another box (a card, a form, a result) stands in its place: that box's
+     heading (`tabindex="-1"`);
+  3. nothing or only a message stands in its place: the button that opened
+     the box, if it is on the page again; else the heading of the section the
+     box stood in;
+  4. the whole page changed: the page's `h1`.
+
+  Focus never falls back to the top of the page after an answer. Example: the
+  person answers "Ja" on a question card; the card is replaced by its result,
+  and focus is on the result's heading.
 - When an action removes its row from the list (archive, restore, delete), a
   list item with the message stands where the row was. The fifth of nine notes
   is moved to the trash; the fifth item now reads

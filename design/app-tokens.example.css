@@ -1,6 +1,6 @@
 /*
- * Example accent for the reference pages (the green of the landing page,
- * Personal Coach and Nutrition). Each app has its own app-tokens.css.
+ * Example accent for the reference pages (the Green of `accents.css`).
+ * Each app has its own app-tokens.css.
  */
 :root {
   --accent: #17624e;
