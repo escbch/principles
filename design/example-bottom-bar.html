@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>Bottom bar example</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="app-tokens.example.css" />
+<link rel="stylesheet" href="components.css" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apps" viewBox="0 0 24 24"><path d="M4.5 4.5h5.5v5.5H4.5zM14 4.5h5.5v5.5H14zM4.5 14h5.5v5.5H4.5zM14 14h5.5v5.5H14z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h9l4 4v13H6zM15 3.5v4h4M9 12h7M9 16h7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 5h2.5v2.5H4zM4 11h2.5v2.5H4zM4 17h2.5v2.5H4z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5l3-9h11l3 9v6h-17zM3.5 13.5h5l1 2.5h5l1-2.5h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="app-bar">
+    <div class="app-bar-inner">
+      <a class="app-bar-name" href="#/">Beispiel</a>
+      <nav class="app-nav" aria-label="Hauptnavigation">
+        <a href="#/diary" aria-current="page"><svg class="icon"><use href="#i-note" /></svg>Tagebuch</a>
+        <a href="#/pantry"><svg class="icon"><use href="#i-inbox" /></svg>Vorrat</a>
+        <a href="#/shopping"><svg class="icon"><use href="#i-list" /></svg>Einkauf</a>
+        <a href="#/overview"><svg class="icon"><use href="#i-chart" /></svg>Übersicht</a>
+        <a href="#/more"><svg class="icon"><use href="#i-more" /></svg>Mehr</a>
+      </nav>
+      <div class="app-bar-end">
+        <a class="app-bar-site" href="/" aria-label="Alle Apps"><svg class="icon"><use href="#i-apps" /></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <main class="page">
+      <header class="page-header">
+        <div>
+          <h1>Das Drücken unten</h1>
+          <p class="page-sub">Phone layout: while the text field has focus the bottom bar is hidden. A press on "Speichern" where the bar returns runs the button; the bar takes no part in it.</p>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2>Weiter oben</h2>
+        <p>The page is taller than the window, so the button below can be scrolled into the last 56 px of a window 412 × 915 px, where the bottom bar stands.</p>
+        <p class="muted">Der Text füllt die Seite, damit sie über das Fenster hinausreicht.</p>
+        <ul class="facts">
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+          <li>Noch eine Zeile.</li>
+        </ul>
+      </section>
+      <section class="section measure">
+        <h2>Notiz</h2>
+        <form class="card form" id="note-form" onsubmit="return false">
+          <div class="field">
+            <label class="label" for="b-note">Notiz</label>
+            <input class="input" id="b-note" value="Naturjoghurt" />
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="button" id="b-save">Speichern</button>
+          </div>
+        </form>
+        <p class="muted" id="b-count" role="status">Gespeichert: 0</p>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script>
+  // Counts how often the button ran; the example's only script.
+  var n = 0
+  document.getElementById('b-save').addEventListener('click', function () {
+    n += 1
+    document.getElementById('b-count').textContent = 'Gespeichert: ' + n
+  })
+</script>
+</body>
+</html>

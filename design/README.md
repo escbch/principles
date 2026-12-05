@@ -7,7 +7,7 @@ What every app and the landing page share, in four parts:
 | `tokens.css` | The design tokens: neutral scale, semantic colours (error, warning, positive, chart), shape, spacing and the backdrop (`--scrim`), in light and dark. The first line is the version, `/* tokens v2 */`. |
 | `components.css` | The shared pieces, built only on the tokens: base rules, app frame and navigation, page header, buttons, links, form fields, list rows and row menu, cards, chips, messages, empty, loading and error states, confirmation. The first line is the version, `/* components v2 */`. |
 | `ui-rules.md` | What a stylesheet cannot carry: behaviour, wording, dates and numbers. Read it before shaping or building a screen. |
-| `reference.html` | The picture: every shared piece with its rules, in light and dark and with two accents. `example-notes.html` (side list, entry list, entry form) and `example-app.html` (main navigation) show whole frames. Open them from a checkout; they load the files beside them. |
+| `reference.html` | The picture: every shared piece with its rules, in light and dark and with two accents. `example-notes.html` (side list, entry list, entry form) and `example-app.html` (main navigation) show whole frames; `example-bottom-bar.html` is the page the bottom bar's press check runs on. Open them from a checkout; they load the files beside them. |
 | `icons.svg` | The shared icon set as SVG symbols. |
 | `app-tokens.example.css` | An example accent for the reference pages. |
 | `accents.css` | The accent of every app as its full token group, light and dark, and two spares. The source an app copies its block from. |

@@ -28,7 +28,7 @@ shared pieces.
   button at the bar's start.
 - One breakpoint: 900 px. Rules for the phone layout sit inside
   `@media (max-width: 56.24rem)`, never outside a media query.
-- The bottom bar hides while a text field has focus (phone layout only).
+- The bottom bar hides while a text field has focus (phone layout only). When it comes back, it does not take a press that began on something else: a press on a button that stands where the bar returns runs that button.
 - Bar and page share one width (1080 px) and one left edge. Forms and running
   text stay 720 px wide (`.measure`). A workspace app (a list beside an
   editor) may use up to 1600 px (`.app-full`). Gutter: 16 px under 900 px,

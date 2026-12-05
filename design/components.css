@@ -1,4 +1,4 @@
-/* components v8 */
+/* components v9 */
 /*
  * The pieces every app and the landing page share: base rules, app frame and
  * navigation, page header, buttons, links, form fields, list rows, cards,
@@ -356,9 +356,18 @@ legend {
 }
 
 @media (max-width: 56.24rem) {
-  /* The keyboard needs the room; only on the phone layout (Coach, 2026-11). */
+  /* The keyboard needs the room; only on the phone layout (UI review of 2026-11).
+     The bar is hidden, not removed: it takes no press while hidden, and it
+     comes back 0.3 s after the field lost focus, so that a press that moved
+     focus (down on a button where the bar returns) has ended before the bar
+     can take its end. A delay, not an animation: reduced motion changes
+     nothing here. */
+  .app-nav {
+    transition: visibility 0s linear 0.3s;
+  }
   body:has(input:not([type='checkbox'], [type='radio']):focus, textarea:focus) .app-nav {
-    display: none;
+    visibility: hidden;
+    transition-delay: 0s;
   }
   .desktop-only {
     display: none !important;
