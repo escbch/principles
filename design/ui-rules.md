@@ -79,6 +79,9 @@ shared pieces.
   a hyphen. A word without one never breaks. A pill may take two lines and
   its neighbours are as tall. Its corner radius is half the one-line height
   (22 px), so a two-line pill is a rounded rectangle, not an oval.
+- A pill may hold a mark before its text (a coloured dot, an icon); the
+  pill's gap is the distance between them. An app writes no margin on the
+  mark.
 - Order: the main action first, "Abbrechen" after it.
 - A chip that removes something is a `button.chip` with the shared `i-close`
   at its end. Its name is its visible text plus the action ("{label} entfernen").
@@ -129,6 +132,10 @@ shared pieces.
   the form it stood in.
 - After a retry of a failed save that works, focus is on the button that
   saves.
+- A file is chosen with a button; the chosen file's name stands beside it
+  (`.file-name`) and breaks inside its line, so the button keeps its size.
+- A `.field-row` stands in a block, grid or column container, or as the only
+  item of a flex row. It never stands in an inline-block.
 - Inputs of one row stay on one line also when one field has a hint or an
   error and its neighbour has none (`.field-row`).
 - A form that opens in place replaces the button that opened it, scrolls into
@@ -176,7 +183,9 @@ shared pieces.
   its name is its visible text, with no `aria-label`. The line with
   "Auswählen: Banane" stays for a row that has a second action.
 - Facts that are not things with actions (reasons, lines of a report,
-  sources) are a `.facts` list, never `.list`.
+  sources, notices, links to another place) are a `.facts` list, never `.list`
+  and never a list with markers. A line that is a link as a whole is
+  `a.link`.
 - A list of label and value is a `dl.def-list`: the label in small muted
   text, the value in body text; one under the other below 900 px, side by
   side from 900 px.

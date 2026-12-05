@@ -76,6 +76,10 @@ h6 {
 p {
   margin: 0;
 }
+/* The browser's own margin (1em 40px) is never wanted. */
+figure {
+  margin: 0;
+}
 
 button,
 input,
@@ -591,6 +595,14 @@ legend {
   min-height: var(--touch);
   font-weight: 600;
 }
+/* The file chosen beside the button that opens the hidden file input, or the
+   sentence that none is chosen: a long name breaks inside its line, so the
+   button keeps its size. The markup keeps `.muted` for the colour. */
+.file-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  align-self: center;
+}
 
 /* ---------- Form fields ---------- */
 
@@ -611,9 +623,11 @@ legend {
   gap: var(--space-3);
   /* Level inputs when one label wraps. */
   align-items: end;
-  /* So the fields can ask whether the row has room for two of them. The row
-     must stand in a block or column container (not in a flex row or an
-     inline-block, where it would shrink to nothing). */
+  /* So the fields can ask whether the row has room for two of them. A size
+     container has no width of its own in a flex row, so the row asks for the
+     width of its parent: as the only item of a flex row it fills it. Never in
+     an inline-block, where it would shrink to nothing. */
+  width: 100%;
   container-type: inline-size;
 }
 /* A field with something under its input (a hint, an error) in a row that has
@@ -1177,6 +1191,9 @@ button.chip:hover {
   /* A one-character pill (a digit) is still a 44 x 44 px target. */
   min-width: var(--touch);
   min-height: var(--touch);
+  /* A mark before the text (a dot, an icon) stands apart from it, as in a .btn.
+     The hidden radio of a label pill is out of the flow and not an item. */
+  gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--border-strong);
   border-radius: 999px;
