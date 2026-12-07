@@ -28,7 +28,12 @@ shared pieces.
   button at the bar's start.
 - One breakpoint: 900 px. Rules for the phone layout sit inside
   `@media (max-width: 56.24rem)`, never outside a media query.
-- The bottom bar hides while a text field has focus (phone layout only). When it comes back, it does not take a press that began on something else: a press on a button that stands where the bar returns runs that button.
+- The bottom bar hides while a text field has focus (phone layout only) and
+  comes back within half a second after the field lost focus. When it comes
+  back, it does not take a press that began on something else: a press on a
+  button that stands where the bar returns runs that button. A press held
+  there longer than about 0.3 s is lost: nothing happens, and the person
+  presses again.
 - Bar and page share one width (1080 px) and one left edge. Forms and running
   text stay 720 px wide (`.measure`). A workspace app (a list beside an
   editor) may use up to 1600 px (`.app-full`). Gutter: 16 px under 900 px,
@@ -132,8 +137,9 @@ shared pieces.
   the form it stood in.
 - After a retry of a failed save that works, focus is on the button that
   saves.
-- A file is chosen with a button; the chosen file's name stands beside it
-  (`.file-name`) and breaks inside its line, so the button keeps its size.
+- A file is chosen with a button; the chosen file's name (`.file-name`)
+  stands beside the button, or under it when the row is too narrow for
+  both. The name breaks inside its line, and the button keeps its size.
 - A `.field-row` stands in a block, grid or column container, or as the only
   item of a flex row. It never stands in an inline-block.
 - Inputs of one row stay on one line also when one field has a hint or an
@@ -247,6 +253,22 @@ shared pieces.
   Focus never falls back to the top of the page after an answer. Example: the
   person answers "Ja" on a question card; the card is replaced by its result,
   and focus is on the result's heading.
+- What takes focus through code is brought into view: it stands not above
+  and not below the visible area, and not under a fixed bar. This holds for
+  every focus rule of this file (a heading, a button, a field, the "…"
+  button of a row). Two exceptions. When focus moves to a row that stays
+  where it is on the screen, the page may be kept from scrolling. When the
+  page changes through the browser's "Back" or "Forward" (a move in the
+  browser's history), the page stays where the browser puts it, and the
+  `h1` takes focus without scrolling; every other change of page brings
+  the `h1` into view.
+  Example: a result leaves the page, the page gets shorter, and focus moves
+  to the heading of its section, which now ends above the window: the page
+  scrolls until the heading is visible. A person scrolls down a list, opens
+  an entry and presses "Back": the list stands where they left it, and
+  focus is on the `h1`, which may be above the window. They open another
+  list from a line far down: that is a new page, so the window shows its
+  `h1`.
 - When an action removes its row from the list (archive, restore, delete), a
   list item with the message stands where the row was. The fifth of nine notes
   is moved to the trash; the fifth item now reads
