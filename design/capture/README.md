@@ -54,6 +54,8 @@ run({
 })
 ```
 
+A screen's `waitFor` is a selector the capture waits for, up to 8 s in each of the four windows, after the page has settled and before `prepare`. If it does not show, the script says so and captures what stands: a line on stderr, `waitFor=timeout×<n>` at the end of the screen's line, and `waitForTimedOut` in `measure.json`. Such a capture shows another state than the run file names.
+
 Compare apps: `python3 compare.py <out of app 1> <out of app 2> …`.
 
 ## Rules

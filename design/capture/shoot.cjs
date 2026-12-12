@@ -29,6 +29,12 @@
  * `focusSteps` (a number): how many times the focus check presses Tab on that
  * screen (default 15). Set it above the page's last tab stop to check a screen
  * in full; the screen's `focus.stops` then lists the id or text of each stop.
+ * `waitFor` is a selector the capture waits for, up to 8 s in each window, after
+ * the page has settled and before `prepare`. When it does not show, the capture
+ * goes on with what stands and the run does not fail; it says so: a line on
+ * stderr (`[<app>] <screen> <width> <scheme>: waitFor "<selector>" ran out after
+ * 8000 ms`), ` waitFor=timeout×<n>` at the end of the screen's line, and the key
+ * `waitForTimedOut` (a list of `"<width>/<scheme>"`) in the screen's entry.
  */
 const { chromium } = require('playwright')
 const fs = require('node:fs')
@@ -215,7 +221,13 @@ async function run({ app, base, out, headers, locale = 'de-DE', beforeEach, scre
           await page.goto(base + screen.path, { waitUntil: 'domcontentloaded', timeout: 20000 })
           if (screen.settle) await page.waitForTimeout(screen.settle)
           else await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
-          if (screen.waitFor) await page.waitForSelector(screen.waitFor, { timeout: 8000 }).catch(() => {})
+          if (screen.waitFor) {
+            await page.waitForSelector(screen.waitFor, { timeout: 8000 }).catch((error) => {
+              if (error && error.name !== 'TimeoutError') return
+              ;(entry.waitForTimedOut ||= []).push(`${viewport.width}/${scheme}`)
+              console.error(`[${app}] ${screen.name} ${viewport.width} ${scheme}: waitFor "${screen.waitFor}" ran out after 8000 ms`)
+            })
+          }
           if (screen.prepare) await screen.prepare(page, { scheme, viewport })
           await page.waitForTimeout(250)
           const file = path.join(out, 'shots', `${screen.name}--${viewport.width}--${scheme}.png`)
@@ -232,7 +244,7 @@ async function run({ app, base, out, headers, locale = 'de-DE', beforeEach, scre
     }
     results[screen.name] = entry
     const m = entry.measure[412]
-    console.log(`[${app}] ${screen.name}: ${m ? `overflow412=${m.overflowX} small=${m.smallTargetCount}/${m.interactiveCount}` : 'no measure'} axeL=${(entry.axe.light || []).map((v) => `${v.id}×${v.count}`).join(',') || '-'} axeD=${(entry.axe.dark || []).map((v) => `${v.id}×${v.count}`).join(',') || '-'} focusMissing=${entry.focus ? entry.focus.missing.length : '-'} ext=${entry.externalRequests.length} console=${entry.console.length}`)
+    console.log(`[${app}] ${screen.name}: ${m ? `overflow412=${m.overflowX} small=${m.smallTargetCount}/${m.interactiveCount}` : 'no measure'} axeL=${(entry.axe.light || []).map((v) => `${v.id}×${v.count}`).join(',') || '-'} axeD=${(entry.axe.dark || []).map((v) => `${v.id}×${v.count}`).join(',') || '-'} focusMissing=${entry.focus ? entry.focus.missing.length : '-'} ext=${entry.externalRequests.length} console=${entry.console.length}${entry.waitForTimedOut ? ` waitFor=timeout×${entry.waitForTimedOut.length}` : ''}`)
   }
   await browser.close()
   const file = path.join(out, 'measure.json')
