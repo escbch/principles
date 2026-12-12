@@ -259,9 +259,9 @@ shared pieces.
   button of a row). Two exceptions. When focus moves to a row that stays
   where it is on the screen, the page may be kept from scrolling. When the
   page changes through the browser's "Back" or "Forward" (a move in the
-  browser's history), the page stays where the browser puts it, and the
-  `h1` takes focus without scrolling; every other change of page brings
-  the `h1` into view.
+  browser's history), the `h1` takes focus without scrolling, and the app
+  puts the page back where the person left it (the next rule); every other
+  change of page brings the `h1` into view.
   Example: a result leaves the page, the page gets shorter, and focus moves
   to the heading of its section, which now ends above the window: the page
   scrolls until the heading is visible. A person scrolls down a list, opens
@@ -269,6 +269,26 @@ shared pieces.
   focus is on the `h1`, which may be above the window. They open another
   list from a line far down: that is a new page, so the window shows its
   `h1`.
+- After a move in the browser's history ("Back", "Forward") the app puts
+  the page back where the person left it, once the page has loaded. The
+  browser alone does not: the page that comes back first shows its
+  loading state, which is one window high, so the browser has no place to
+  go back to.
+  - "Where the person left it" is the window's place at the moment the
+    page was left, kept for each step of the browser's history while the
+    tab is open.
+  - The app moves the page once, when the page's content stands. If the
+    person has scrolled or pressed something before that, the app moves
+    nothing.
+  - If the page is shorter than before (an entry was deleted meanwhile),
+    it ends as far down as it can.
+  - A page reached by a link or a button starts with its `h1` in view.
+
+  Example: a person scrolls down a list to the 60th of 78 entries, opens
+  it and presses "Back". The list loads and then stands where they left
+  it, with that entry on the screen; focus is on the `h1` above the
+  window. Another time they turn the wheel while the list still loads:
+  the app moves nothing.
 - When an action removes its row from the list (archive, restore, delete), a
   list item with the message stands where the row was. The fifth of nine notes
   is moved to the trash; the fifth item now reads
