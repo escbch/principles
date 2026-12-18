@@ -43,9 +43,17 @@ request yourself, follow this file instead.
    a row in your own session (not in CI) and report "n of 10 green", with
    the files and tests of each run: tests that pass only most of the time
    show up only this way, and one of them later blocks every pull request of
-   the repository. Print counts only.
-4. **Hand over for review.** Commit, push the branch and the screenshots,
-   and do **not** open a pull request. Send the orchestrator one message that starts with
+   the repository. Print counts only. Run each search an acceptance criterion
+   names (a `grep`, for example) exactly as it is written, and make it pass
+   as written: a comment you would keep on purpose is still a hit. A test
+   that fails in your session and fails the same way on the base is not
+   yours to change or to skip: name it in the hand-over; it counts as passed
+   only once CI shows it green.
+4. **Hand over for review.** Before you write `deviations`, read
+   `git diff --stat <base>...HEAD` and every changed hunk against the
+   ticket's Definition: a change the ticket does not name is a deviation, or
+   it goes. Commit, push the branch and the screenshots, and do **not** open
+   a pull request. Send the orchestrator one message that starts with
    `READY FOR REVIEW` (format below). Then stop and wait.
    Your container can restart between the hand-over and the fix round and
    lose its database: keep the commands that create and seed it in your notes
