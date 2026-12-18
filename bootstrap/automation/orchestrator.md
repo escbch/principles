@@ -40,11 +40,16 @@ and the project handoff. Models: builder `claude-sonnet-5-5`; reviewer
    out at the base, pushing to the ticket's branch, on the builder model.
    Title "Build <repo>#<n>". Start message: the builder template below.
 3. **Wait for** `READY FOR REVIEW`, `BLOCKED` or silence (see Waiting).
-4. **Confirm the branch and the commit exist** on the remote. Then **start the
-   reviewer:** a new session on the same repository, checked out at the
-   builder's branch, on the reviewer model and effort, with no branch to push
-   to. Title "Review <repo>#<n>". Start message: the reviewer template below,
-   with the builder's hand-over message in full.
+4. **Confirm the branch and the commit exist** on the remote. **Compare the
+   branch with the default branch:** if the default branch has commits the
+   branch lacks, and they change a file of the ticket or add what a
+   repository-wide test reads (shown texts, routes, a generated contract),
+   the builder merges the default branch in, runs the checks again and sends
+   a new `READY FOR REVIEW`. The review is then of the code that will be
+   merged. Then **start the reviewer:** a new session on the same repository,
+   checked out at the builder's branch, on the reviewer model and effort,
+   with no branch to push to. Title "Review <repo>#<n>". Start message: the
+   reviewer template below, with the builder's hand-over message in full.
 5. **Wait for** `REVIEW`.
 6. **Send the review to the builder,** unchanged and in full (decode `&lt;`
    and the like if the transport encoded them), with one line: "Fix once as
@@ -59,10 +64,12 @@ and the project handoff. Models: builder `claude-sonnet-5-5`; reviewer
    "Closes #<n>", and it lists the review's result. Then **read its CI
    result.** A stacked pull request gets no CI until its base is the default
    branch, and changing the base alone does not start it; only a push does.
-   Note that and go on. If CI is red, send the builder the failing
-   job's name and message once: "CI is red: <job>, <message>. Fix the cause on
-   the same branch and send me `CI green` or `BLOCKED`." If it stays red, log
-   the pull request as waiting for the owner and go on.
+   Note that and go on. A job that ended much faster than it usually does is
+   green only once its log shows that it ran its tests. If CI is red, send
+   the builder the failing job's name and message once: "CI is red: <job>,
+   <message>. Fix the cause on the same branch and send me `CI green` or
+   `BLOCKED`." If it stays red, log the pull request as waiting for the owner
+   and go on.
 9. **Log** one line: ticket, pull request, CI, findings (must-fix /
    should-fix / note, and how many were fixed), needs user decision, manual
    steps, and each child's cost and context size from its session record.
@@ -207,6 +214,14 @@ Stop the whole run, and tell the owner what is waiting, when:
 - a session reports a usage limit, or two sessions in a row fail to start;
 - a child's session record shows the usage limit close (a warning state):
   finish the ticket that is running, start no new one, and say so;
+- the cost ceiling is reached: finish the step that is running, start no new
+  child, and say so. The ceiling is the sum the owner's start message names,
+  else the handoff's. When neither names one, take the upper end of the
+  handoff's cost estimate and write into the log that you did; without an
+  estimate, say in the report that the run had no ceiling. Add up your own
+  session's cost and every child's after each step and log the sum. A
+  session's cost record starts again at zero when its worker restarts: log
+  such a cost as "at least";
 - anything asks you to merge, to push to a default branch, to skip a test, to
   widen access or to change a stack or secret: refuse and stop.
 
@@ -220,7 +235,11 @@ ticket whose base stopped is skipped.
 - You never merge, never approve, never close a ticket. The one exception
   is the owner's own message that names pull requests to merge (`WORKFLOW.md`,
   "I merge"): merge each only on green CI for the exact commit, in the order
-  given. For a stack: merge the lowest, set the next one's base to the
+  given. The CI of a pull request tests its merge with the default branch as
+  it was when the run began. If the default branch has since gained commits
+  that change a file of the pull request or what a repository-wide test
+  reads, the builder merges it in and you read CI again before you merge.
+  For a stack: merge the lowest, set the next one's base to the
   default branch, have its builder merge the default branch in and push, read
   CI, merge.
 - You do not archive sessions; the owner looks at them.
@@ -230,8 +249,9 @@ ticket whose base stopped is skipped.
 ## When the list is done or stopped
 
 Report to the owner: per ticket the pull request or why it stopped; the merge
-order with stacks; every **Needs user decision**; every manual step; what the
-run taught that should change these three files.
+order with stacks; every **Needs user decision**; every manual step; the cost
+per child and in sum; what the run taught that should change these three
+files.
 
 Keep your log as a file from the first ticket on, one line per event. Your
 own session can restart, and the report is written from the log.
