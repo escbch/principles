@@ -181,7 +181,7 @@ For every project that uses LLMs or models:
 | File | Holds | Written by |
 |---|---|---|
 | `AGENTS.md` (root, plus one per area with its own stack) | Context loading, invariants, conventions, pointers | Init, then by hand |
-| `CLAUDE.md` | `@AGENTS.md`, so Claude Code loads the same file | Init |
+| `CLAUDE.md`, one next to every `AGENTS.md` | `@AGENTS.md`, so Claude Code loads the same file | Init |
 | `CODING_STANDARDS.md` | Judgement calls the reviewer enforces | Me, `/retro` |
 | `GLOSSARY.md` | Terms, one or two sentences each, with `_Avoid_` synonyms | `/domain-modeling` (via `/grill-with-docs`, `/wayfinder`) |
 | `docs/adr/` | Hard-to-reverse, surprising decisions | `/domain-modeling` |

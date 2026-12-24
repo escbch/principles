@@ -4,6 +4,13 @@
 these comments. Keep this file short; judgement calls about code go in
 CODING_STANDARDS.md. -->
 
+<!-- If the project has neighbours (Init, topic 7) and is private: -->
+## Where this fits
+
+<Where it runs and under which name; which projects it reads, and which read
+it.> <Link to the map> shows how the projects connect and how a change gets
+tested and deployed. Read it before a change that reaches another repository.
+
 ## Context loading
 
 For implementation work, read:
