@@ -75,7 +75,14 @@ Topics, in order:
    (`learnings/adaptive-loop.md`). Don't add it unless the owner says yes.
 6. **Commands.** The commands that prove a change works: format, lint, type
    check, test, build. Propose the standard ones for the stack.
-7. **GitHub.** Confirm: create the repository, labels, branch rules on `main`,
+7. **Neighbours.** Does the project exchange data with other projects of the
+   owner, or run beside them? Then ask where their map is: one page, in one
+   private repository, that says which project does what, how they connect, and
+   how a change gets tested and deployed. Link it under "Where this fits" and
+   add the new project to it. If there are three or more projects and no map,
+   offer to write one. A public project gets no link and names no private
+   neighbour; it is only listed in the map.
+8. **GitHub.** Confirm: create the repository, labels, branch rules on `main`,
    CI, and the first map issue. Anything the owner wants left out.
 
 Then show a numbered summary of every answer and ask: "Is this right?" Fix
@@ -96,7 +103,7 @@ Check that nothing is left:
 |---|---|
 | `AGENTS.md` | Invariants, owning layer, commands, the LLM invariant only if it applies, the optional sections the owner chose (from `optional/`), links to relevant `learnings/` |
 | `<area>/AGENTS.md` | `AGENTS.area.md`, only for areas with their own stack (e.g. `backend/`, `frontend/`) |
-| `CLAUDE.md` | As is (`@AGENTS.md`) |
+| `CLAUDE.md`, and `<area>/CLAUDE.md` next to every `<area>/AGENTS.md` | As is (`@AGENTS.md`). With a `CLAUDE.md` at the root, Claude Code no longer reads an area's `AGENTS.md` by itself |
 | `CODING_STANDARDS.md` | Owning layer, generated files, test rules |
 | `GLOSSARY.md` | Header and sections only; add a term only if the owner used it with a clear meaning in the interview |
 | `docs/vision.md` | User story, destination, not wanted |
